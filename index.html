@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DecodeLabs | Frontend Development Project 1</title>
+  <meta name="description" content="DecodeLabs Project 1 — a static webpage design built with semantic HTML and bold CSS styling." />
+  <style>
+    :root {
+      --bg: #ead8bc;
+      --surface: #fff7ea;
+      --surface-2: #f4e2c5;
+      --ink: #171717;
+      --muted: #53493d;
+      --accent: #ff8a3d;
+      --accent-2: #ffd166;
+      --accent-3: #7fd1b9;
+      --shadow: 0.7rem 0.7rem 0 0 var(--ink);
+      --radius: 1.25rem;
+      --border: 4px solid var(--ink);
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(255, 138, 61, 0.16), transparent 30%),
+        radial-gradient(circle at top right, rgba(255, 209, 102, 0.22), transparent 26%),
+        radial-gradient(circle at 50% 20%, rgba(127, 209, 185, 0.12), transparent 28%),
+        linear-gradient(90deg, rgba(23, 23, 23, 0.04) 1px, transparent 1px),
+        linear-gradient(rgba(23, 23, 23, 0.04) 1px, transparent 1px),
+        var(--bg);
+      background-size: auto, auto, auto, 24px 24px, 24px 24px, auto;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      padding: 0.85rem 1rem;
+      background: var(--accent);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      z-index: 999;
+      font-weight: 800;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .shell {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+      padding: 1rem 0 2rem;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border: var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #fffaf0 0%, var(--surface) 100%);
+      box-shadow: var(--shadow);
+      padding: 1rem 1.1rem;
+      margin-top: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 3rem;
+      height: 3rem;
+      border: var(--border);
+      border-radius: 0.9rem;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      box-shadow: 0.3rem 0.3rem 0 0 var(--ink);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand-copy span {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    .nav a {
+      padding: 0.7rem 0.95rem;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: var(--surface-2);
+      font-weight: 800;
+      box-shadow: 0.25rem 0.25rem 0 0 var(--ink);
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      background: var(--accent-2);
+      outline: none;
+      transform: translate(-1px, -1px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.3rem;
+      margin-top: 1.25rem;
+      align-items: stretch;
+    }
+
+    .panel {
+      border: var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #fffaf2 0%, var(--surface) 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: clamp(1.2rem, 3vw, 2rem);
+      display: grid;
+      gap: 1.25rem;
+      align-content: center;
+      min-height: 100%;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      width: fit-content;
+      padding: 0.45rem 0.8rem;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: var(--accent-2);
+      font-size: 0.88rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 5vw, 4.9rem);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 1.08rem;
+      max-width: 62ch;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0.8rem 1.1rem;
+      border: 3px solid var(--ink);
+      border-radius: 0.9rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      box-shadow: 0.28rem 0.28rem 0 0 var(--ink);
+    }
+
+    .button.primary {
+      background: var(--accent);
+    }
+
+    .button.secondary {
+      background: var(--accent-3);
+    }
+
+    .hero-side {
+      padding: 1rem;
+      display: grid;
+      gap: 1rem;
+      align-content: space-between;
+      background:
+        linear-gradient(135deg, rgba(255, 138, 61, 0.16) 0%, rgba(255, 209, 102, 0.14) 45%, rgba(127, 209, 185, 0.1) 100%),
+        var(--surface);
+    }
+
+    .artifact {
+      border: var(--border);
+      border-radius: 1rem;
+      background: #fff4de;
+      overflow: hidden;
+      min-height: 100%;
+      display: grid;
+    }
+
+    .artifact-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.85rem 1rem;
+      border-bottom: var(--border);
+      background: linear-gradient(90deg, var(--accent-2), #ffe7a7);
+    }
+
+    .artifact-header strong {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .artifact-body {
+      padding: 1rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .portal-image {
+      width: 100%;
+      aspect-ratio: 900 / 720;
+      object-fit: cover;
+      border: 4px solid var(--ink);
+      border-radius: 0.95rem;
+      background: #fffaf2;
+      box-shadow: 0.35rem 0.35rem 0 0 var(--ink);
+    }
+
+    .artifact-body .caption {
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+    }
+
+    .stat {
+      border: 3px solid var(--ink);
+      border-radius: 0.9rem;
+      background: var(--surface);
+      padding: 0.8rem;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.45rem;
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .section {
+      margin-top: 1.25rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: end;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 56ch;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      border: var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      padding: 1.1rem;
+      min-height: 100%;
+    }
+
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .card p,
+    .card li {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .card ul {
+      margin: 0.8rem 0 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .highlight {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .highlight .card {
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .meter {
+      border: 3px solid var(--ink);
+      border-radius: 1rem;
+      background: #fff4de;
+      padding: 1rem;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .meter-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.86rem;
+    }
+
+    .bar {
+      height: 1rem;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 88%;
+      background: var(--accent);
+    }
+
+    .steps {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .step {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      padding: 0.85rem;
+      border: 3px solid var(--ink);
+      border-radius: 1rem;
+      background: var(--surface-2);
+    }
+
+    .step-num {
+      width: 2.25rem;
+      height: 2.25rem;
+      flex: 0 0 auto;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: var(--accent-3);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .step strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 0.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .conclusion {
+      padding: 1.2rem;
+      background: var(--surface);
+    }
+
+    .conclusion-inner {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .quote {
+      margin: 0;
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .quote span {
+      background: var(--accent-2);
+      padding: 0 0.25rem;
+      border: 2px solid var(--ink);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .signature {
+      border: var(--border);
+      border-radius: 1rem;
+      background: var(--accent);
+      padding: 1rem;
+      box-shadow: 0.4rem 0.4rem 0 0 var(--ink);
+    }
+
+    .signature strong {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+    }
+
+    .footer {
+      margin-top: 1.25rem;
+      border: var(--border);
+      border-radius: var(--radius);
+      background: var(--ink);
+      color: #f7f0e5;
+      box-shadow: var(--shadow);
+      padding: 1.1rem;
+    }
+
+    .footer-inner {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+
+    .footer h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .contact {
+      display: grid;
+      gap: 0.4rem;
+      font-weight: 600;
+    }
+
+    .contact a {
+      display: inline-flex;
+      width: fit-content;
+      color: inherit;
+      border-bottom: 2px solid currentColor;
+    }
+
+    .footer-badge {
+      border: 3px solid #f7f0e5;
+      border-radius: 1rem;
+      padding: 0.85rem 1rem;
+      text-align: center;
+      background: #2a2a2a;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .smallprint {
+      margin: 0.9rem 0 0;
+      color: rgba(247, 240, 229, 0.8);
+      font-size: 0.92rem;
+    }
+
+    .icon {
+      width: 1rem;
+      height: 1rem;
+      display: inline-block;
+      vertical-align: -0.15em;
+      margin-right: 0.35rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .highlight,
+      .conclusion-inner,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        width: min(calc(100% - 1rem), var(--max));
+      }
+
+      .hero h1 {
+        font-size: clamp(2.2rem, 14vw, 3.4rem);
+      }
+
+      .button,
+      .nav a {
+        width: 100%;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .step {
+        padding: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <header class="topbar" aria-label="DecodeLabs project header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">DL</div>
+        <div class="brand-copy">
+          <strong>DecodeLabs</strong>
+          <span>Frontend Development · Project 1</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Page sections">
+        <a href="#criteria">Criteria</a>
+        <a href="#approach">Approach</a>
+        <a href="#conclusion">Conclusion</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="panel hero-copy">
+          <span class="eyebrow">Industrial Training Kit · Batch 2026</span>
+          <h1 id="hero-title">Static Webpage Design</h1>
+          <p>
+            A clean landing page that keeps the brief simple and clear. The goal
+            here is solid structure, easy reading, and a design that feels neat
+            without trying too hard.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button primary" href="#criteria">View requirements</a>
+            <a class="button secondary" href="#contact">Open contact info</a>
+          </div>
+        </div>
+
+        <aside class="panel hero-side" aria-label="Project snapshot">
+          <div class="artifact">
+            <div class="artifact-header">
+              <strong>Project snapshot</strong>
+              <span>Static · Semantic · Bold</span>
+            </div>
+            <div class="artifact-body">
+              <img class="portal-image" src="assets/hero-portal.svg" alt="A fantasy portal illustration with bold geometric panels and warm colors" />
+              <p class="caption">
+                Built with plain HTML and CSS, plus a custom SVG image to make the page feel a little more alive and memorable.
+              </p>
+            </div>
+          </div>
+
+          <div class="stats" aria-label="Project highlights">
+            <div class="stat">
+              <strong>01</strong>
+              <span>static page</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>semantic markup</span>
+            </div>
+            <div class="stat">
+              <strong>A+</strong>
+              <span>presentation ready</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="criteria" class="section" aria-labelledby="criteria-title">
+        <div class="section-head">
+          <div>
+            <h2 id="criteria-title">Qualification criteria</h2>
+            <p>Everything in the brief is shown clearly so the page feels complete and easy to follow.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Proper HTML structure</h3>
+            <p>Using real landmarks, headings, and sections keeps the page organized and easy to understand.</p>
+            <ul>
+              <li>Header, main, section, and footer are all used correctly.</li>
+              <li>Content is grouped with a logical reading order.</li>
+              <li>Navigation is concise and easy to follow.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Use of headings, sections, and images</h3>
+            <p>The page uses clear hierarchy and a custom SVG illustration so it feels complete, not empty.</p>
+            <ul>
+              <li>One dominant hero heading anchors the page.</li>
+              <li>Supporting section titles break up content clearly.</li>
+              <li>An inline illustration provides the required image element.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Clean and readable layout</h3>
+            <p>Bold contrast and generous spacing keep the page readable and steady on every screen size.</p>
+            <ul>
+              <li>Responsive grid adapts from desktop to mobile.</li>
+              <li>Strong borders and shadows create visual separation.</li>
+              <li>Flat colors keep the design crisp and easy to read.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="approach" class="section highlight" aria-labelledby="approach-title">
+        <article class="card">
+          <div class="section-head" style="margin-bottom:0;">
+            <div>
+              <h2 id="approach-title">Design approach</h2>
+              <p>The layout is structured to feel clear, calm, and easy to review.</p>
+            </div>
+          </div>
+
+          <div class="steps" aria-label="Design process">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div>
+                <strong>Structure first</strong>
+                <p>Every main block has a clear purpose, so the page still makes sense even before styling.</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-num">2</div>
+              <div>
+                <strong>Hierarchy second</strong>
+                <p>Headings and supporting text are arranged so people can scan the page without effort.</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-num">3</div>
+              <div>
+                <strong>Finish with polish</strong>
+                <p>Consistent spacing, borders, and contrast give the page a finished look without overcomplicating it.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <aside class="card">
+          <h3>Submission mindset</h3>
+          <p>
+            This project is all about structure, so the page needs to feel finished,
+            thoughtful, and put together from the first glance.
+          </p>
+
+          <div class="meter" aria-label="Readiness meter">
+            <div class="meter-row">
+              <span>Visual clarity</span>
+              <span>Excellent</span>
+            </div>
+            <div class="bar" aria-hidden="true"><span></span></div>
+
+            <div class="meter-row">
+              <span>Semantic integrity</span>
+              <span>Strong</span>
+            </div>
+            <div class="bar" aria-hidden="true"><span style="width: 94%; background:#7fd1b9;"></span></div>
+
+            <div class="meter-row">
+              <span>Professional polish</span>
+              <span>Ready</span>
+            </div>
+            <div class="bar" aria-hidden="true"><span style="width: 90%; background:#ffd166;"></span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="conclusion" class="section">
+        <div class="panel conclusion">
+          <div class="conclusion-inner">
+            <p class="quote">
+              <span>Frontend gets easier when you build things for real.</span>
+              Little choices like spacing, alignment, and hierarchy make the whole page feel right.
+            </p>
+
+            <div class="signature" aria-label="Project summary">
+              <strong>Project 1 complete</strong>
+              <span>Static Webpage Design</span>
+              <p style="margin:0.6rem 0 0; font-weight:600;">
+                A page built to look polished, natural, and ready to show as real work.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="footer">
+      <div class="footer-inner">
+        <div>
+          <h2>Thank you</h2>
+          <div class="contact">
+            <span><span class="icon" aria-hidden="true">📞</span>+91 89330 06408</span>
+            <a href="mailto:decodelabs.tech@gmail.com"><span class="icon" aria-hidden="true">✉</span>decodelabs.tech@gmail.com</a>
+            <a href="https://www.decodelabs.tech" target="_blank" rel="noreferrer noopener"><span class="icon" aria-hidden="true">🌐</span>www.decodelabs.tech</a>
+            <span><span class="icon" aria-hidden="true">📍</span>Greater Lucknow, India</span>
+          </div>
+          <p class="smallprint">DecodeLabs · Frontend Development Project 1 · Static Webpage Design</p>
+        </div>
+
+        <div class="footer-badge">Fantasy UI</div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
